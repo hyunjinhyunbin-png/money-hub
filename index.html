@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Hub ✿ วางแผนเงินน่ารักๆ ในเว็บเดียว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">✨ All-in-One Pocket Planner</div>
+      <h1>Money Hub 🎀</h1>
+      <p class="subtitle">คำนวณเงินเดือน ภาษี แบ่งงบ และเก็บเงินแบบน่ารักๆ ในหน้าเดียว</p>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="salary">💸 เงินเดือน</button>
+      <button class="tab-btn" data-tab="budget">🧁 แบ่งงบ</button>
+      <button class="tab-btn" data-tab="daily">☀️ ใช้ต่อวัน</button>
+      <button class="tab-btn" data-tab="goal">🎯 เป้าเก็บเงิน</button>
+    </nav>
+
+    <section id="tab-salary" class="tab-panel active">
+      <h2>💸 ประเมินเงินเดือนสุทธิ & ภาษี</h2>
+      <div class="grid">
+        <label>เงินเดือน (บาท/เดือน)
+          <input type="number" id="sal-monthly" value="25000" min="0" />
+        </label>
+        <label>โบนัส (บาท/ปี)
+          <input type="number" id="sal-bonus" value="0" min="0" />
+        </label>
+        <label>ค่าลดหย่อนเพิ่มเติม (บาท/ปี)
+          <input type="number" id="sal-deduct" value="0" min="0" />
+        </label>
+        <label>กองทุนสำรองเลี้ยงชีพ (%)
+          <input type="number" id="sal-pvd" value="3" min="0" max="15" step="0.5" />
+        </label>
+      </div>
+      <div class="result-box" id="sal-result"></div>
+      <p class="note">*เป็นการประเมินเบื้องต้น (หักค่าใช้จ่าย 50% ไม่เกิน 100,000 + ลดหย่อนส่วนตัว 60,000) ตัวเลขจริงขึ้นอยู่กับสิทธิลดหย่อนอื่นด้วยนะ</p>
+    </section>
+
+    <section id="tab-budget" class="tab-panel">
+      <h2>🧁 แบ่งงบรายเดือนให้พอดี</h2>
+      <div class="grid">
+        <label>รายรับสุทธิ (บาท/เดือน)
+          <input type="number" id="bud-income" value="23500" min="0" />
+        </label>
+        <label>ของจำเป็น (%)
+          <input type="number" id="bud-needs" value="50" min="0" max="100" />
+        </label>
+        <label>ตามใจตัวเอง (%)
+          <input type="number" id="bud-wants" value="30" min="0" max="100" />
+        </label>
+        <label>ออม/ลงทุน (%)
+          <input type="number" id="bud-save" value="20" min="0" max="100" />
+        </label>
+      </div>
+      <div class="result-box" id="bud-result"></div>
+    </section>
+
+    <section id="tab-daily" class="tab-panel">
+      <h2>☀️ วันนี้ใช้เงินได้เท่าไหร่ดี?</h2>
+      <div class="grid">
+        <label>เงินที่เหลือใช้ได้ (บาท)
+          <input type="number" id="day-money" value="9000" min="0" />
+        </label>
+        <label>เหลืออีกกี่วันก่อนเงินออก
+          <input type="number" id="day-left" value="30" min="1" />
+        </label>
+      </div>
+      <div class="result-box" id="day-result"></div>
+    </section>
+
+    <section id="tab-goal" class="tab-panel">
+      <h2>🎯 มาเช็กเป้าหมายเงินเก็บกัน</h2>
+      <div class="grid">
+        <label>เป้าหมายที่อยากได้ (บาท)
+          <input type="number" id="goal-target" value="100000" min="0" />
+        </label>
+        <label>มีอยู่แล้วตอนนี้ (บาท)
+          <input type="number" id="goal-current" value="15000" min="0" />
+        </label>
+        <label>เก็บได้เดือนละ (บาท)
+          <input type="number" id="goal-monthly" value="5000" min="1" />
+        </label>
+      </div>
+      <div class="result-box" id="goal-result"></div>
+    </section>
+
+    <div class="actions">
+      <button id="copy-btn" class="primary-btn">📋 ก๊อปปี้สรุปน่ารักๆ</button>
+      <span id="copy-status" class="copy-status"></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
